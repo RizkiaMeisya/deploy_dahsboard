@@ -96,8 +96,7 @@ with st.sidebar:
         """,
         unsafe_allow_html=True
     )
-    
-    
+
     page = st.radio(
         "Navigasi",
         [
@@ -108,7 +107,6 @@ with st.sidebar:
         ],
         label_visibility="collapsed"
     )
-
 
     st.markdown("<hr style='background-color:#e5e7eb'>", unsafe_allow_html=True)
     st.caption("© 2025 CV Peci Batik Jogokariyan")
@@ -157,6 +155,7 @@ def load_data_motif(sheet_id, gid=None, header_row=0):
     else:
         url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv"
     return pd.read_csv(url, header=header_row)
+
 # ======================= HEADER =======================
 col_title, col_logo = st.columns([9,1])
 
@@ -271,11 +270,6 @@ with center:
                 unsafe_allow_html=True
             )
 
-        # col1, col2, col3 = st.columns([1.2,1.1,0.6])
-        # col1.metric("🛍️ Online", f"{int(filtered_df['ONLINE'].sum()):,}")
-        # col2.metric("🏪 Offline", f"{int(filtered_df['OFFLINE'].sum()):,}")
-        # col3.metric("💰 Total", f"{int(filtered_df['TOTAL'].sum()):,}")
-        # st.markdown("<br>", unsafe_allow_html=True)
         st.markdown(
             f"<br><h3 style='font-size:18px; font-weight:600;'>"
             f"{'Perbandingan Online vs Offline per Tahun' if tahun == 'Semua Tahun' else f'Perbandingan Online vs Offline Tahun {tahun}'}"
@@ -457,10 +451,6 @@ with center:
             temp.columns = temp.columns.str.strip()
             temp = temp[~temp["BULAN"].astype(str).str.contains("Total", case=False)]
             temp["TAHUN"] = thn
-            # temp["TOTAL"] = pd.to_numeric(
-            #     temp.get("TOTAL/BULAN", temp["TOTAL"]),
-            #     errors="coerce"
-            # ).fillna(0)
             if "TOTAL/BULAN" in temp.columns:
                 temp["TOTAL"] = pd.to_numeric(
                     temp["TOTAL/BULAN"],
@@ -603,7 +593,7 @@ with center:
 
         df_motif.columns = df_motif.columns.str.strip().str.lower()
 
-        # pastikan kolom ada
+        # memastikan kolom ada
         required_cols = ["motif", "jumlah"]
         missing = [c for c in required_cols if c not in df_motif.columns]
         if missing:
@@ -633,7 +623,7 @@ with center:
         fig_pie.update_traces(textposition="inside", textinfo="percent+label")
         st.plotly_chart(fig_pie, use_container_width=True)
 
-# ===========================INSIGHT ANALISIS MOTIF =================================================================
+# ===========================INSIGHT ANALISIS MOTIF =======================
 
         motif_top = df_motif_grouped.iloc[0]
 
